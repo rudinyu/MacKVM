@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Documentation
+
+- Add VMware Fusion and Workstation mouse-setting guidance to the debugging
+  guide, distinguishing the user-confirmed Fusion setting from the unverified
+  Workstation suggestion.
+
 ### MacKVM 1.103.00 (build 107) — Multi-client pairing and input target control
 
 - Allow up to four unpaired pairing requests at once, with at most two per
