@@ -257,6 +257,25 @@ receiver reloads the atomic trust file before the next control request, so a
 separate CLI process can revoke or restore the decision without exposing
 private key material.
 
+## VMware guest mouse input
+
+If keyboard input reaches a VMware guest but its pointer does not move, try
+the host's gaming-mouse setting:
+
+- **VMware Fusion on macOS:** Open **VMware Fusion > Settings > General**,
+  find **Gaming**, and choose **Never Optimize Mouse for Games**. The user
+  confirmed this setting in their Fusion setup; the location or label can vary
+  by Fusion version. [LogMeIn's VMware Fusion pointer guidance](https://support.logmein.com/central/help/displaying-the-mouse-pointer-while-remote-controlling-a-logmein-mac-host-that-runs-vmware)
+  describes the related gaming-mouse behavior during remote control.
+- **VMware Workstation on Windows:** Open **Edit > Preferences > Input** and
+  set **Optimize mouse for games** to **Never**. This is a suggested
+  troubleshooting step, based on a [Broadcom Workstation discussion](https://community.broadcom.com/vmware-cloud-foundation/discussion/blocky-cursor-movement-and-no-sound);
+  it has not yet been verified for this MacKVM setup.
+
+If the setting does not help, restore its previous value and include the
+VMware version, host and guest operating systems, and whether movement,
+clicks, or both fail when reporting the issue.
+
 ## Interpreting a cross-platform report
 
 - No Windows `Incoming pairing connection`: discovery, multicast, or firewall

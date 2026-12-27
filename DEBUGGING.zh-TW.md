@@ -203,6 +203,15 @@ dns-sd -B _mackvm-secure._tcp local
 
 這會列出已信任 Mac 的名稱、完整 peer ID 與公開金鑰指紋。Windows identity private key 以 DPAPI 保護，位於 `%LOCALAPPDATA%\MacKVM`；不要複製或附加 `identity.json`。只有在確定要撤銷配對時才使用 `--forget <peer-id>`，之後必須重新 Pair 才能 Connect。`--allow-control` 與 `--deny-control` 只會變更選定釘選 Mac 的本機控制同意決定；常駐 receiver 會在下一個控制請求前重新載入原子寫入的 trust 檔案，因此可由另一個 CLI process 撤銷或恢復，而不需暴露 private key。
 
+## VMware 虛擬機的滑鼠輸入
+
+如果鍵盤可以控制 VMware guest，但 guest 內的游標不會移動，可嘗試調整主機上的遊戲滑鼠設定：
+
+- **macOS 上的 VMware Fusion：** 開啟 **VMware Fusion > Settings > General**，找到 **Gaming**，選擇 **Never Optimize Mouse for Games**。使用者已確認此設定適用於其 Fusion 環境；選單位置或名稱可能因 Fusion 版本而異。[LogMeIn 的 VMware Fusion 游標說明](https://support.logmein.com/central/help/displaying-the-mouse-pointer-while-remote-controlling-a-logmein-mac-host-that-runs-vmware)也描述了遠端控制時遊戲滑鼠造成的相關行為。
+- **Windows 上的 VMware Workstation：** 開啟 **Edit > Preferences > Input**，將 **Optimize mouse for games** 設為 **Never**。這是依據 [Broadcom Workstation 討論串](https://community.broadcom.com/vmware-cloud-foundation/discussion/blocky-cursor-movement-and-no-sound)提出的排查建議，尚未在這次 MacKVM Workstation 案例中驗證。
+
+若設定沒有幫助，請恢復原本的值，並在回報問題時附上 VMware 版本、主機與 guest 作業系統，以及無法操作的是移動、點擊或兩者。
+
 ## 判讀跨平台報告
 
 - Windows 沒有 `Incoming pairing connection`：配對 protocol 尚未開始，先查 discovery、多播或 firewall。
